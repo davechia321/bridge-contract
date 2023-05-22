@@ -1,0 +1,65 @@
+const { expect } = require("chai");
+const { ethers } = require("hardhat");
+const { delay, fromBigNum, toBigNum, saveFiles, sign } = require("./utils.js");
+
+// owner
+var owner, userWallet, provider, chainId;
+var bridgeContract;
+
+// deploy mode
+const isDeploy = false;
+
+var addresses = {};
+try {
+    const addressesJson = require("../build/addresses.json");
+    addresses = addressesJson;
+} catch (err) {
+}
+
+// Check deployer info
+describe("Create UserWallet", function () {
+    it("Create account", async function () {
+        [owner, userWallet] = await ethers.getSigners();
+        provider = ethers.provider;
+
+        chainId = (await provider.getNetwork()).chainId;
+        let balance = await provider.getBalance(owner.address);
+        console.log(owner.address, userWallet.address, chainId, fromBigNum(balance));
+    });
+});
+
+if (isDeploy)
+    describe("deploy token contracts ", function () {
+        it("deploy token", async function () {
+            const Factory = await ethers.getContractFactory("Token");
+            testToken = await Factory.deploy(toBigNum(1e10), "tTestToken", "TT")
+            await testToken.deployed()
+        });
+    });
+
+// describe("Save contracts", function () {
+//   it("save abis", async function () {
+//     const abis = {
+//       treasury: artifacts.readArtifactSync("Treasury").abi,
+//       token: artifacts.readArtifactSync("Token").abi,
+//       staking: artifacts.readArtifactSync("Staking").abi
+//     };
+//     await saveFiles("abis.json", JSON.stringify(abis, undefined, 4));
+//   });
+//   it("save addresses", async function () {
+
+//     addresses = {
+//       ...addresses,
+//       [chainId]: {
+//         treasury: treasury.address,
+//         token: token.address,
+//         oldToken: oldToken.address,
+//         staking: staking.address
+//       }
+//     };
+//     await saveFiles(
+//       `addresses.json`,
+//       JSON.stringify(addresses, undefined, 4)
+//     );
+//   });
+// });

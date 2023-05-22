@@ -1,0 +1,1 @@
+# Mulitchain Bridge contract
