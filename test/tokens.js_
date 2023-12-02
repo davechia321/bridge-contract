@@ -7,7 +7,7 @@ var owner, userWallet, provider, chainId;
 var bridgeContract;
 
 // deploy mode
-const isDeploy = false;
+const isDeploy = true;
 
 var addresses = {};
 try {
@@ -34,6 +34,7 @@ if (isDeploy)
             const Factory = await ethers.getContractFactory("Token");
             testToken = await Factory.deploy(toBigNum(1e10), "tTestToken", "TT")
             await testToken.deployed()
+            console.log(testToken.address);
         });
     });
 

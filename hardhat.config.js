@@ -70,6 +70,18 @@ module.exports = {
         goerli: {
             url: "https://goerli.blockpi.network/v1/rpc/public",
             accounts: [process.env.PRIVATEKEY, process.env.PRIVATEKEY1]
+        },
+        sepolia: {
+            url: "https://ethereum-sepolia.blockpi.network/v1/rpc/public",
+            accounts: [process.env.PRIVATEKEY, process.env.PRIVATEKEY1]
+        },
+        arbitrum_sepolia: {
+            url: "https://arbitrum-sepolia.blockpi.network/v1/rpc/public",
+            accounts: [process.env.PRIVATEKEY, process.env.PRIVATEKEY1]
+        },
+        nova: {
+            url: "https://rpc.novatoken.fr",
+            accounts: [process.env.PRIVATEKEY, process.env.PRIVATEKEY1]
         }
     },
     etherscan: {
